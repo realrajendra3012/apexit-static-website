@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ApexIT | Smart Managed IT Services</title>
+
+<meta name="description" content="ApexIT delivers professional IT support, cybersecurity, cloud services, backup, networking and business technology solutions.">
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+:root {
+    --navy: #08152b;
+    --navy-light: #102b4d;
+    --blue: #1689e8;
+    --cyan: #38b6ff;
+    --orange: #ff7845;
+    --white: #ffffff;
+    --light: #f4f8fc;
+    --text: #1b2b43;
+    --muted: #667991;
+    --border: #e2eaf3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section {
+    padding: 100px 0;
+}
+
+h1, h2, h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    line-height: 1.15;
+}
+
+h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: var(--muted);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 60px;
+}
+
+.section-heading p {
+    font-size: 17px;
+}
+
+.section-tag {
+    display: inline-block;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    transition: 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    box-shadow: 0 8px 25px rgba(22,137,232,0.25);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(22,137,232,0.35);
+}
+
+.btn-outline {
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--navy);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,21,43,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    color: white;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #d5e3f3;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.menu-toggle {
+    display: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    position: relative;
+    padding: 110px 0;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(22,137,232,0.2), transparent 30%),
+        radial-gradient(circle at 20% 90%, rgba(255,120,69,0.08), transparent 30%),
+        var(--navy);
+    color: white;
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.hero-tag {
+    color: var(--cyan);
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 75px);
+    margin-bottom: 25px;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, var(--cyan), #8fd8ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-text {
+    max-width: 600px;
+    color: #b7c8dc;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-card {
+    padding: 35px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.2);
+    animation: float 5s ease-in-out infinite;
+}
+
+.hero-card h3 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.status-item:last-child {
+    border-bottom: none;
+}
+
+.status-name {
+    color: #dce8f5;
+    font-size: 14px;
+}
+
+.status {
+    color: #63e6a4;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.status::before {
+    content: "● ";
+}
+
+/* =========================
+   TRUST BAR
+========================= */
+
+.trust-bar {
+    background: #102b4d;
+    padding: 25px 0;
+}
+
+.trust-items {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #d6e5f5;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* =========================
+   SERVICES
+========================= */
+
+.services {
+    background: var(--light);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 0;
+    left: 0;
+    top: 0;
+    background: var(--blue);
+    transition: 0.35s;
+}
+
+.service-card:hover::before {
+    height: 100%;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(10,40,80,0.08);
+    border-color: #b7d8f6;
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: #e8f4ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.service-card h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    font-size: 14px;
+}
+
+/* =========================
+   SOLUTIONS
+========================= */
+
+.solutions {
+    background: white;
+}
+
+.solution-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.solution-card {
+    padding: 40px;
+    border-radius: 18px;
+    color: white;
+    background: linear-gradient(145deg, #08152b, #153c68);
+    transition: 0.3s;
+}
+
+.solution-card:nth-child(2) {
+    background: linear-gradient(145deg, #126bc0, #1689e8);
+}
+
+.solution-card:nth-child(3) {
+    background: linear-gradient(145deg, #b94a12, #ff7845);
+}
+
+.solution-card:hover {
+    transform: translateY(-8px);
+}
+
+.solution-card small {
+    display: block;
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.solution-card h3 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.solution-card p {
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 25px;
+}
+
+/* =========================
+   PROCESS
+========================= */
+
+.process {
+    background: var(--light);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.process-card {
+    padding: 30px;
+    border-radius: 15px;
+    background: white;
+    border: 1px solid var(--border);
+}
+
+.process-number {
+    font-size: 35px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 20px;
+}
+
+.process-card h3 {
+    margin-bottom: 15px;
+}
+
+/* =========================
+   PLANS
+========================= */
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.plan-card {
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 40px;
+    background: white;
+    transition: 0.3s;
+}
+
+.plan-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(10,40,80,0.08);
+}
+
+.plan-card.featured {
+    border: 2px solid var(--blue);
+    box-shadow: 0 15px 45px rgba(22,137,232,0.12);
+}
+
+.plan-card h3 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.plan-card p {
+    margin-bottom: 25px;
+}
+
+.plan-card ul {
+    margin-bottom: 30px;
+}
+
+.plan-card li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.plan-card li::before {
+    content: "✓ ";
+    color: var(--blue);
+    font-weight: 800;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    background: var(--navy);
+    color: white;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about p {
+    color: #b7c8dc;
+    margin-bottom: 20px;
+}
+
+.about-visual {
+    min-height: 350px;
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 30% 30%, rgba(56,182,255,0.4), transparent 30%),
+        linear-gradient(135deg, #102b4d, #08152b);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+}
+
+/* =========================
+   WHY APEXIT
+========================= */
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.why-card {
+    padding: 35px;
+    background: var(--light);
+    border-radius: 15px;
+}
+
+.why-card h3 {
+    margin-bottom: 15px;
+}
+
+/* =========================
+   FAQ
+========================= */
+
+.faq {
+    background: var(--light);
+}
+
+.faq-list {
+    max-width: 850px;
+    margin: auto;
+}
+
+.faq-item {
+    background: white;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 22px 25px;
+    cursor: pointer;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.faq-question::after {
+    content: "+";
+    color: var(--blue);
+    font-size: 25px;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 25px 25px;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.faq-item.active .faq-question::after {
+    content: "−";
+}
+
+/* =========================
+   CALL TO ACTION
+========================= */
+
+.cta {
+    background: linear-gradient(120deg, #126bc0, #1689e8, #32b5ff);
+    color: white;
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 48px;
+}
+
+.cta p {
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 30px;
+}
+
+.cta .btn {
+    background: white;
+    color: var(--navy);
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+    background: var(--light);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.7fr;
+    gap: 70px;
+}
+
+.contact-form {
+    display: grid;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    background: white;
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+}
+
+.contact-details {
+    padding: 35px;
+    border-radius: 18px;
+    background: var(--navy);
+    color: white;
+}
+
+.contact-details h3 {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.contact-details p {
+    color: #b7c8dc;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #050f20;
+    color: white;
+    padding: 60px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-grid h3,
+.footer-grid h4 {
+    margin-bottom: 20px;
+}
+
+.footer-grid p {
+    color: #8fa5bd;
+    font-size: 14px;
+}
+
+.footer-links a {
+    display: block;
+    color: #8fa5bd;
+    margin-bottom: 12px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--cyan);
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 25px;
+    text-align: center;
+    color: #7890aa;
+    font-size: 13px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+
+    .hero-grid,
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid,
+    .solution-grid,
+    .plans-grid,
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-card {
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    section {
+        padding: 70px 0;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .navbar .btn {
+        display: none;
+    }
+
+    .hero {
+        padding: 80px 0;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    h2 {
+        font-size: 34px;
+    }
+
+    .service-grid,
+    .solution-grid,
+    .plans-grid,
+    .process-grid,
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-items {
+        justify-content: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            Apex<span>IT</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#services">Services</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#process">How It Works</a>
+            <a href="#plans">Plans</a>
+            <a href="#about">About</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#contact" class="btn btn-primary">
+            Free IT Check
+        </a>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="container hero-grid">
+
+        <div>
+
+            <p class="hero-tag">
+                YOUR PROACTIVE TECHNOLOGY PARTNER
+            </p>
+
+            <h1>
+                Technology that moves your business
+                <span>forward.</span>
+            </h1>
+
+            <p class="hero-text">
+                From everyday IT support to advanced cybersecurity and cloud
+                strategy, ApexIT keeps your people productive, your systems
+                secure and your business ready for what's next.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    Book a Free IT Check →
+                </a>
+
+                <a href="#services" class="btn btn-outline">
+                    Explore Services
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <h3>Your Technology Status</h3>
+
+            <div class="status-item">
+                <span class="status-name">Email & Microsoft 365</span>
+                <span class="status">Operational</span>
+            </div>
+
+            <div class="status-item">
+                <span class="status-name">Backup Protection</span>
+                <span class="status">Protected</span>
+            </div>
+
+            <div class="status-item">
+                <span class="status-name">Network Security</span>
+                <span class="status">Secure</span>
+            </div>
+
+            <div class="status-item">
+                <span class="status-name">Business Devices</span>
+                <span class="status">Updated</span>
+            </div>
+
+            <div class="status-item">
+                <span class="status-name">IT Support</span>
+                <span class="status">Ready</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TRUST BAR -->
+
+<div class="trust-bar">
+
+    <div class="container trust-items">
+
+        <span>✓ Proactive IT Support</span>
+        <span>✓ Cybersecurity First</span>
+        <span>✓ Cloud Expertise</span>
+        <span>✓ Business-Focused Technology</span>
+
+    </div>
+
+</div>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">Our Services</span>
+
+            <h2>Everything your business needs to stay connected.</h2>
+
+            <p>
+                Comprehensive IT services designed to simplify operations,
+                improve security and help your business grow.
+            </p>
+
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card fade-in">
+                <div class="service-icon">🖥️</div>
+                <h3>Managed IT Support</h3>
+                <p>
+                    Proactive monitoring, remote assistance, troubleshooting,
+                    device management and reliable everyday business IT support.
+                </p>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">🔐</div>
+                <h3>Cybersecurity</h3>
+                <p>
+                    Endpoint security, multi-factor authentication, security
+                    monitoring, phishing awareness and risk reduction.
+                </p>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">☁️</div>
+                <h3>Cloud & Microsoft 365</h3>
+                <p>
+                    Microsoft 365 administration, cloud migration, email,
+                    collaboration tools and secure remote working.
+                </p>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">💾</div>
+                <h3>Backup & Recovery</h3>
+                <p>
+                    Managed backups, recovery testing, data protection
+                    and disaster recovery planning.
+                </p>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">🌐</div>
+                <h3>Network & Wi-Fi</h3>
+                <p>
+                    Business networking, firewall management, secure Wi-Fi,
+                    connectivity troubleshooting and network optimisation.
+                </p>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">📊</div>
+                <h3>IT Strategy & Planning</h3>
+                <p>
+                    Technology roadmaps, IT budgeting, infrastructure
+                    planning and strategic advice for business growth.
+                </p>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">🤖</div>
+                <h3>AI & Automation</h3>
+                <p>
+                    Practical AI adoption, workflow automation,
+                    productivity tools and process improvement.
+                </p>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">🧩</div>
+                <h3>Business Software</h3>
+                <p>
+                    Software deployment, business application support,
+                    integration assistance and technology optimisation.
+                </p>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">🛠️</div>
+                <h3>Hardware & Devices</h3>
+                <p>
+                    Computer setup, device lifecycle management,
+                    hardware recommendations and workstation support.
+                </p>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">🏢</div>
+                <h3>Office IT Setup</h3>
+                <p>
+                    Office relocations, new business premises, equipment
+                    installation and technology deployment projects.
+                </p>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">🛡️</div>
+                <h3>Compliance Support</h3>
+                <p>
+                    Security policies, access management, data handling
+                    practices and support for relevant compliance needs.
+                </p>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-icon">🔧</div>
+                <h3>Server Management</h3>
+                <p>
+                    Server monitoring, maintenance, patching,
+                    infrastructure management and performance optimisation.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SOLUTIONS -->
+
+<section class="solutions" id="solutions">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">Business Solutions</span>
+
+            <h2>Technology built around your business.</h2>
+
+            <p>
+                Connected services that make your workplace more secure,
+                productive and resilient.
+            </p>
+
+        </div>
+
+        <div class="solution-grid">
+
+            <div class="solution-card">
+                <small>01 / SECURE WORKPLACE</small>
+                <h3>Work securely, anywhere.</h3>
+                <p>
+                    Secure devices, cloud collaboration, identity protection
+                    and reliable remote access for your team.
+                </p>
+                <a href="#contact">Explore Solution →</a>
+            </div>
+
+            <div class="solution-card">
+                <small>02 / BUSINESS RESILIENCE</small>
+                <h3>Stay ready for disruption.</h3>
+                <p>
+                    Backup protection, recovery planning, security
+                    monitoring and continuity support.
+                </p>
+                <a href="#contact">Explore Solution →</a>
+            </div>
+
+            <div class="solution-card">
+                <small>03 / DIGITAL EFFICIENCY</small>
+                <h3>Make work flow better.</h3>
+                <p>
+                    Cloud platforms, AI tools and automation to reduce
+                    repetitive work and improve productivity.
+                </p>
+                <a href="#contact">Explore Solution →</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROCESS -->
+
+<section class="process" id="process">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">How It Works</span>
+
+            <h2>Better IT in four simple steps.</h2>
+
+            <p>
+                A clear process that takes the stress out of technology.
+            </p>
+
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card">
+                <div class="process-number">01</div>
+                <h3>Free IT Check</h3>
+                <p>
+                    We review your current technology, systems,
+                    security and support requirements.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">02</div>
+                <h3>Clear Proposal</h3>
+                <p>
+                    You receive a practical recommendation
+                    and transparent service proposal.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">03</div>
+                <h3>Easy Onboarding</h3>
+                <p>
+                    We organise your systems, configure protection
+                    and get your team ready.
+                </p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">04</div>
+                <h3>Ongoing Support</h3>
+                <p>
+                    We monitor, maintain and support your
+                    technology as your business grows.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PLANS -->
+
+<section id="plans">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">Managed IT Plans</span>
+
+            <h2>Support that grows with your business.</h2>
+
+            <p>
+                Flexible managed IT service options designed around
+                your team, technology and business requirements.
+            </p>
+
+        </div>
+
+        <div class="plans-grid">
+
+            <div class="plan-card">
+
+                <h3>Essentials</h3>
+
+                <p>Reliable everyday business IT support.</p>
+
+                <ul>
+                    <li>Help desk support</li>
+                    <li>Remote monitoring</li>
+                    <li>System updates</li>
+                    <li>Device management</li>
+                    <li>Basic IT reporting</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary">
+                    Get a Quote
+                </a>
+
+            </div>
+
+            <div class="plan-card featured">
+
+                <h3>Secure</h3>
+
+                <p>Support with stronger security and protection.</p>
+
+                <ul>
+                    <li>Everything in Essentials</li>
+                    <li>Endpoint security</li>
+                    <li>Multi-factor authentication</li>
+                    <li>Managed backup services</li>
+                    <li>Security awareness support</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary">
+                    Get a Quote
+                </a>
+
+            </div>
+
+            <div class="plan-card">
+
+                <h3>Complete</h3>
+
+                <p>Strategic IT management and business technology.</p>
+
+                <ul>
+                    <li>Everything in Secure</li>
+                    <li>Microsoft 365 management</li>
+                    <li>IT strategy and planning</li>
+                    <li>Infrastructure management</li>
+                    <li>Priority support options</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary">
+                    Get a Quote
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="container about-grid">
+
+        <div>
+
+            <span class="section-tag">About ApexIT</span>
+
+            <h2>We make technology work for people.</h2>
+
+            <p>
+                At ApexIT, we believe technology should help businesses
+                move forward, not slow them down.
+            </p>
+
+            <p>
+                Our approach combines proactive support, practical
+                cybersecurity, cloud expertise and strategic planning
+                to help businesses operate with confidence.
+            </p>
+
+            <p>
+                We focus on understanding your business, solving
+                real problems and building technology that supports
+                your future growth.
+            </p>
+
+            <br>
+
+            <a href="#contact" class="btn btn-primary">
+                Talk to Our Team →
+            </a>
+
+        </div>
+
+        <div class="about-visual">
+            🚀
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHY US -->
+
+<section id="why">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">Why ApexIT</span>
+
+            <h2>A better experience with business technology.</h2>
+
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <h3>Proactive, Not Reactive</h3>
+                <p>
+                    We focus on monitoring, maintenance and prevention
+                    to reduce avoidable technology problems.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>Business-Focused Support</h3>
+                <p>
+                    Our solutions are designed around your people,
+                    your workflow and your business goals.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>Clear Communication</h3>
+                <p>
+                    Straightforward advice, practical recommendations
+                    and technology explained in plain English.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="faq" id="faq">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="section-tag">Frequently Asked Questions</span>
+
+            <h2>Let's clear a few things up.</h2>
+
+        </div>
+
+        <div class="faq-list">
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do you support small and medium businesses?
+                </div>
+                <div class="faq-answer">
+                    Yes. ApexIT services can be tailored to businesses
+                    of different sizes and technology requirements.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can you manage our existing IT environment?
+                </div>
+                <div class="faq-answer">
+                    We can assess your existing setup and discuss
+                    a support arrangement that works for your business.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do you provide project-based IT services?
+                </div>
+                <div class="faq-answer">
+                    Yes. Project services can include office setup,
+                    cloud migration, upgrades and technology deployment.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How do we get started?
+                </div>
+                <div class="faq-answer">
+                    Contact us to discuss your business and arrange
+                    an initial IT review and service proposal.
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <h2>Ready to make IT work better?</h2>
+
+        <p>
+            Let's improve your technology, protect your business
+            and help your team move forward.
+        </p>
+
+        <a href="#contact" class="btn">
+            Book Your Free IT Check →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="container contact-grid">
+
+        <div>
+
+            <span class="section-tag">Contact ApexIT</span>
+
+            <h2>Let's start a conversation.</h2>
+
+            <p>
+                Tell us about your business and what you need help with.
+                We'll help you explore the right technology solution.
+            </p>
+
+            <br>
+
+            <form class="contact-form" id="contactForm">
+
+                <input type="text" id="name" placeholder="Your Name" required>
+
+                <input type="email" id="email" placeholder="Business Email" required>
+
+                <input type="text" id="company" placeholder="Company Name">
+
+                <input type="tel" id="phone" placeholder="Phone Number">
+
+                <textarea id="message" placeholder="How can we help your business?" required></textarea>
+
+                <button type="submit" class="btn btn-primary">
+                    Send Enquiry →
+                </button>
+
+                <p style="font-size:12px;">
+                    This form opens your email application to send your enquiry.
+                </p>
+
+            </form>
+
+        </div>
+
+        <div class="contact-details">
+
+            <h3>Contact Information</h3>
+
+            <p>
+                <strong>Email</strong><br>
+                info@apexit.com.au
+            </p>
+
+            <p>
+                <strong>Phone</strong><br>
+                +61 0 0000 0000
+            </p>
+
+            <p>
+                <strong>Business Hours</strong><br>
+                Monday – Friday<br>
+                8:00 AM – 6:00 PM
+            </p>
+
+            <p>
+                <strong>Location</strong><br>
+                Australia
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3 class="logo">Apex<span>IT</span></h3>
+
+                <p>
+                    Your technology.<br>
+                    Our expertise.<br>
+                    Helping businesses move forward.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#plans">Plans</a>
+                <a href="#about">About Us</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Services</h4>
+                <a href="#services">Managed IT</a>
+                <a href="#services">Cybersecurity</a>
+                <a href="#services">Cloud Services</a>
+                <a href="#services">Backup & Recovery</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <a href="#contact">Contact Us</a>
+                <a href="mailto:info@apexit.com.au">Email ApexIT</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 ApexIT. All Rights Reserved.
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* MOBILE MENU */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
+});
+
+/* CLOSE MOBILE MENU AFTER CLICK */
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+    });
+});
+
+/* FAQ ACCORDION */
+
+document.querySelectorAll(".faq-question").forEach(function(question) {
+
+    question.addEventListener("click", function() {
+
+        const item = this.parentElement;
+
+        item.classList.toggle("active");
+
+    });
+
+});
+
+/* SCROLL ANIMATION */
+
+const observer = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".fade-in").forEach(function(element) {
+
+    observer.observe(element);
+
+});
+
+/* CONTACT FORM - EMAIL APP */
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const company = document.getElementById("company").value;
+    const phone = document.getElementById("phone").value;
+    const message = document.getElementById("message").value;
+
+    const subject = encodeURIComponent("ApexIT Website Enquiry");
+
+    const body = encodeURIComponent(
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Company: " + company + "\n" +
+        "Phone: " + phone + "\n\n" +
+        "Message:\n" + message
+    );
+
+    window.location.href =
+        "mailto:info@apexit.com.au?subject=" + subject + "&body=" + body;
+
+});
+
+</script>
+
+</body>
+</html>
